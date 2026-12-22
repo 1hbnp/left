@@ -2172,8 +2172,8 @@ var loadTimer=setTimeout(function(){if(mode==="loading")setStatus("Daten noch ni
   document.getElementById("bk-export").addEventListener("click",function(){
     var json=window.runwayBackup.export(),name="left-backup-"+new Date().toISOString().slice(0,10)+".json";
     function dl(){var blob=new Blob([json],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);msg.textContent="Sicherung heruntergeladen."}
-    var f=null;try{[ "application/json","text/plain"].some(function(t){var x=new File([json],name,{type:t});if(navigator.canShare&&navigator.canShare({files:[x]})){f=x;return true}})}catch(_){}
-    if(f&&navigator.share){navigator.share({files:[f],title:"left Backup"}).then(function(){msg.textContent="Sicherung geteilt."}).catch(function(err){if(err&&err.name==="AbortError"){msg.textContent="Teilen abgebrochen."}else{dl()}});return}
+    var f=null;try{["application/octet-stream","application/json"].some(function(t){var x=new File([json],name,{type:t});if(navigator.canShare&&navigator.canShare({files:[x]})){f=x;return true}})}catch(_){}
+    if(f&&navigator.share){navigator.share({files:[f]}).then(function(){msg.textContent="Sicherung geteilt."}).catch(function(err){if(err&&err.name==="AbortError"){msg.textContent="Teilen abgebrochen."}else{dl()}});return}
     dl();});
   document.getElementById("bk-import").addEventListener("change",function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();
     r.onload=function(){try{window.runwayBackup.import(r.result);msg.textContent="Importiert. Lädt neu …";setTimeout(function(){location.reload()},400);}catch(err){msg.textContent="Import fehlgeschlagen: "+err.message;}};r.readAsText(f);});
